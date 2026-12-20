@@ -71,7 +71,7 @@ function App() {
         <section className="workflow">
           <h2>How It Works</h2>
           <div className="steps">
-            GitHub → CodeBuild → CodeDeploy → EC2
+            GitHub → GitHub Actions → AWS Systems Manager → EC2
           </div>
           <p>
             Automated integration, faster delivery and
