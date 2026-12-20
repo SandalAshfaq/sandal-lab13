@@ -1,121 +1,89 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const services = [
+    {
+      icon: '📂',
+      name: 'GitHub',
+      description: 'Source code management and version control.'
+    },
+    {
+      icon: '⚙️',
+      name: 'AWS CodeBuild',
+      description: 'Automatically builds the React application.'
+    },
+    {
+      icon: '🚀',
+      name: 'AWS CodeDeploy',
+      description: 'Deploys the application to the cloud server.'
+    },
+    {
+      icon: '☁️',
+      name: 'Amazon EC2',
+      description: 'Hosts the application using NGINX.'
+    }
+  ]
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
+    <div className="website">
+      <nav>
+        <h2>☁ CloudFlow</h2>
+        <span>Cloud Computing | Lab 13</span>
+      </nav>
+
+      <main>
+        <section className="hero">
+          <span className="tag">AWS CI/CD PROJECT</span>
+
+          <h1>Build. Deploy. Innovate.</h1>
+
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            A cloud-based application demonstrating automated
+            software delivery using AWS CI/CD services.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+          <a href="#services" className="button">
+            Explore Pipeline ↓
+          </a>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <div className="author">
+            Developed by Sandal Ashfaq
+            <br />
+            BS Computer Science | UET Mardan
+          </div>
+        </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <section id="services" className="services">
+          <h2>Our Deployment Pipeline</h2>
+          <p>From source code to cloud deployment.</p>
+
+          <div className="grid">
+            {services.map((service) => (
+              <div className="card" key={service.name}>
+                <div className="icon">{service.icon}</div>
+                <h3>{service.name}</h3>
+                <p>{service.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="workflow">
+          <h2>How It Works</h2>
+          <div className="steps">
+            GitHub → CodeBuild → CodeDeploy → EC2
+          </div>
+          <p>
+            Automated integration, faster delivery and
+            reliable cloud deployment.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        © 2026 CloudFlow | Sandal Ashfaq | Lab 13
+      </footer>
+    </div>
   )
 }
 
