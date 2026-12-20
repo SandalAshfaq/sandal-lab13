@@ -9,12 +9,12 @@ function App() {
     },
     {
       icon: '⚙️',
-      name: 'AWS CodeBuild',
+      name: 'GitHub Actions',
       description: 'Automatically builds the React application.'
     },
     {
       icon: '🚀',
-      name: 'AWS CodeDeploy',
+      name: 'AWS Systems Manager',
       description: 'Deploys the application to the cloud server.'
     },
     {
@@ -35,7 +35,7 @@ function App() {
         <section className="hero">
           <span className="tag">AWS CI/CD PROJECT</span>
 
-          <h1>Build. Deploy. Innovate.</h1>
+          <h1>Build. Deploy. Innovate. V2</h1>
 
           <p>
             A cloud-based application demonstrating automated
