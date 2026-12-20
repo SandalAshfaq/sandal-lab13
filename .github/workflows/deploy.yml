@@ -29,11 +29,29 @@ jobs:
       - name: Build React Application
         run: npm run build
 
+      - name: Debug OIDC Claims
+        run: |
+          RESPONSE=$(curl -fsSL \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.amazonaws.com")
+
+          TOKEN=$(echo "$RESPONSE" | jq -r '.value')
+          echo "::add-mask::$TOKEN"
+
+          python3 -c '
+          import sys, json, base64
+          p = sys.stdin.read().strip().split(".")[1]
+          claims = json.loads(base64.urlsafe_b64decode(p + "=" * (-len(p) % 4)))
+          for key in ["sub", "aud", "iss", "repository", "ref"]:
+              print(f"{key}: {claims.get(key)}")
+          ' <<< "$TOKEN"
+
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::652086271750:role/Sandal-Lab13-GitHub-Role
           aws-region: eu-north-1
+          retry-max-attempts: 2
 
       - name: Deploy Website using AWS SSM
         run: |
